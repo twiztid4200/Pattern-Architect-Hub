@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>The Pattern Architect | Twiztid 420</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #05060a;
+      --bg-alt: #0b0d16;
+      --accent: #9b5cff;
+      --accent-soft: rgba(155, 92, 255, 0.12);
+      --accent-strong: #ffce4a;
+      --text: #f5f5f7;
+      --muted: #a0a3b1;
+      --border: #1b1e2b;
+      --danger: #ff4a7a;
+      --success: #4affb3;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
+      --shadow-chip: 0 10px 25px rgba(0, 0, 0, 0.45);
+      --transition-fast: 0.18s ease-out;
+      --transition-med: 0.25s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #15182a 0, #05060a 55%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent-strong);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 18px 64px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 180deg,
+        #ffce4a,
+        #9b5cff,
+        #4affb3,
+        #ff4a7a,
+        #ffce4a
+      );
+      padding: 2px;
+      box-shadow: 0 0 24px rgba(155, 92, 255, 0.7);
+    }
+
+    .brand-logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #ffffff 0, #05060a 55%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent-strong);
+    }
+
+    .brand-text h1 {
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.16em;
+      margin-top: 2px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .nav-link {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background: rgba(5, 6, 10, 0.7);
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast),
+        border-color var(--transition-fast), transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: rgba(18, 14, 32, 0.9);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-chip);
+    }
+
+    .nav-link.primary {
+      background: linear-gradient(135deg, #9b5cff, #ffce4a);
+      color: #05060a;
+      border-color: transparent;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(155, 92, 255, 0.6);
+    }
+
+    .nav-link.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 40px rgba(155, 92, 255, 0.8);
+    }
+
+    /* Layout grid */
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.4fr);
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav {
+        justify-content: flex-start;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top left, #1b1630 0, #05060a 55%);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-orbit {
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 10% 0, rgba(255, 206, 74, 0.12), transparent 55%),
+        radial-gradient(circle at 90% 0, rgba(155, 92, 255, 0.18), transparent 60%),
+        radial-gradient(circle at 50% 100%, rgba(74, 255, 179, 0.12), transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(5, 6, 10, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 14px;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-tagline-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #4affb3 0, #0b8f5a 60%);
+      box-shadow: 0 0 12px rgba(74, 255, 179, 0.9);
+    }
+
+    .hero-title {
+      font-size: 32px;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #ffce4a, #9b5cff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle strong {
+      color: var(--accent-strong);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 13px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      transition: background var(--transition-med), color var(--transition-med),
+        transform var(--transition-med), box-shadow var(--transition-med),
+        border-color var(--transition-med);
+      background: rgba(5, 6, 10, 0.9);
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ffce4a, #9b5cff);
+      color: #05060a;
+      box-shadow: 0 14px 32px rgba(155, 92, 255, 0.7);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(155, 92, 255, 0.9);
+    }
+
+    .btn-ghost {
+      border-color: rgba(255, 255, 255, 0.12);
+      background: rgba(5, 6, 10, 0.7);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      background: rgba(18, 14, 32, 0.9);
+      box-shadow: var(--shadow-chip);
+      transform: translateY(-1px);
+    }
+
+    .btn span.icon {
+      font-size: 16px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .hero-meta-pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(5, 6, 10, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-meta-pill strong {
+      color: var(--accent-strong);
+      font-weight: 600;
+    }
+
+    /* Profile / contact card */
+    .side-card {
+      background: linear-gradient(145deg, #0b0d16, #05060a);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .side-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .side-title {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(74, 255, 179, 0.08);
+      border: 1px solid rgba(74, 255, 179, 0.5);
+      color: var(--success);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .profile-block {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 30% 0, #ffce4a, #9b5cff);
+      padding: 2px;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      background: radial-gradient(circle at 30% 20%, #ffffff 0, #05060a 55%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-strong);
+    }
+
+    .profile-text h2 {
+      font-size: 16px;
+      margin-bottom: 2px;
+    }
+
+    .profile-text span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(5, 6, 10, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .chip.highlight {
+      border-color: var(--accent);
+      color: var(--accent-strong);
+      background: rgba(155, 92, 255, 0.12);
+    }
+
+    .contact-list {
+      list-style: none;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .contact-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
+    }
+
+    .contact-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 11px;
+    }
+
+    .contact-value {
+      font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono",
+        "Courier New", monospace;
+      font-size: 12px;
+      text-align: right;
+      word-break: break-all;
+    }
+
+    .side-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .side-footer small {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .side-footer a.btn-mini {
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-strong);
+      background: rgba(5, 6, 10, 0.8);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background var(--transition-fast), border-color var(--transition-fast),
+        transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .side-footer a.btn-mini:hover {
+      border-color: var(--accent);
+      background: rgba(18, 14, 32, 0.95);
+      box-shadow: var(--shadow-chip);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 32px;
+    }
+
+    .section-card {
+      background: linear-gradient(145deg, #05060a, #0b0d16);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .section-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      max-width: 420px;
+    }
+
+    /* Triple hybrid skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .skills-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .skill-pill {
+      border-radius: var(--radius-md);
+      padding: 12px 12px 10px;
+      background: radial-gradient(circle at top left, #15182a 0, #05060a 60%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-pill h3 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 6px;
+    }
+
+    .skill-pill p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .skill-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .skill-tag {
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(5, 6, 10, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+    }
+
+    .skill-pill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 120% -20%, rgba(155, 92, 255, 0.18), transparent 55%);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .hybrid-note {
+      font-size: 12px;
+      color: var(--muted);
+      border-radius: var(--radius-md);
+      padding: 10px 11px;
+      background: rgba(5, 6, 10, 0.85);
+      border: 1px dashed rgba(255, 255, 255, 0.08);
+    }
+
+    .hybrid-note strong {
+      color: var(--accent-strong);
+    }
+
+    /* Library */
+    .library-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 900px) {
+      .library-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .library-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .book-card {
+      border-radius: var(--radius-md);
+      padding: 12px 11px 11px;
+      background: radial-gradient(circle at top, #15182a 0, #05060a 60%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .book-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .book-meta {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .book-preview {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .book-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+      font-size: 12px;
+    }
+
+    .book-price {
+      color: var(--accent-strong);
+      font-weight: 600;
+    }
+
+    .book-btn {
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      background: rgba(5, 6, 10, 0.85);
+      color: var(--text);
+      cursor: pointer;
+      transition: background var(--transition-fast), border-color var(--transition-fast),
+        transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .book-btn:hover {
+      border-color: var(--accent);
+      background: rgba(18, 14, 32, 0.95);
+      box-shadow: var(--shadow-chip);
+      transform: translateY(-1px);
+    }
+
+    /* Arcade */
+    .arcade-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr);
+      gap: 16px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 900px) {
+      .arcade-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .arcade-panel {
+      border-radius: var(--radius-md);
+      padding: 12px 11px 11px;
+      background: radial-gradient(circle at top, #15182a 0, #05060a 60%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .arcade-panel h3 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 6px;
+    }
+
+    .arcade-panel p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .arcade-iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .feedback-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .feedback-form label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .feedback-form input,
+    .feedback-form textarea,
+    .feedback-form select {
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(5, 6, 10, 0.9);
+      color: var(--text);
+      padding: 7px 8px;
+      font-size: 12px;
+      outline: none;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
+        background var(--transition-fast);
+    }
+
+    .feedback-form input:focus,
+    .feedback-form textarea:focus,
+    .feedback-form select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(155, 92, 255, 0.4);
+      background: rgba(10, 12, 20, 0.95);
+    }
+
+    .feedback-form textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .feedback-form button {
+      align-self: flex-start;
+      font-size: 11px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      background: linear-gradient(135deg, #9b5cff, #ffce4a);
+      color: #05060a;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(155, 92, 255, 0.7);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .feedback-form button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px rgba(155, 92, 255, 0.9);
+    }
+
+    .feedback-status {
+      font-size: 11px;
+      color: var(--success);
+      margin-top: 4px;
+      min-height: 14px;
+    }
+
+    /* Support / links */
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 900px) {
+      .support-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .support-card {
+      border-radius: var(--radius-md);
+      padding: 12px 11px 11px;
+      background: radial-gradient(circle at top, #15182a 0, #05060a 60%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12px;
+    }
+
+    .support-card h3 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 6px;
+    }
+
+    .support-card p {
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .support-card a.btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      background: rgba(5, 6, 10, 0.85);
+      color: var(--accent-strong);
+      text-decoration: none;
+      transition: background var(--transition-fast), border-color var(--transition-fast),
+        transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .support-card a.btn-link:hover {
+      border-color: var(--accent);
+      background: rgba(18, 14, 32, 0.95);
+      box-shadow: var(--shadow-chip);
+      transform: translateY(-1px);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 10px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    footer span {
+      opacity: 0.9;
+    }
+
+    footer strong {
+      color: var(--accent-strong);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <div class="brand-logo">
+          <div class="brand-logo-inner">PA</div>
+        </div>
+        <div class="brand-text">
+          <h1>The Pattern Architect</h1>
+          <span>Psychedelic Integration • AI Mythos • Game Worlds</span>
+        </div>
+      </div>
+      <nav>
+        <button class="nav-link" onclick="scrollToSection('skills')">Hybrid Skillset</button>
+        <button class="nav-link" onclick="scrollToSection('library')">Library</button>
+        <button class="nav-link" onclick="scrollToSection('arcade')">Arcade</button>
+        <button class="nav-link" onclick="scrollToSection('support')">Support</button>
+        <button class="nav-link primary" onclick="scrollToSection('contact')">
+          Touch to Awaken
+        </button>
+      </nav>
+    </header>
+
+    <div class="grid">
+      <div class="hero">
+        <div class="hero-orbit"></div>
+        <div class="hero-inner">
+          <div class="hero-tagline">
+            <span class="hero-tagline-dot"></span>
+            Hybrid Psychedelics • AI • Game Worlds
+          </div>
+          <h2 class="hero-title">
+            Touch to awaken the <span>Pattern Architect</span>—a living mythos you can read, play, and fund.
+          </h2>
+          <p class="hero-subtitle">
+            I’m Joey “Twiztid 420” Brown—a
+            <strong>personal psychedelic integration coach</strong>, <strong>AI systems
+            engineer</strong>, and <strong>independent mythic game‑builder</strong>. Books, games, and
+            symbolic systems all weave into one evolving universe.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="scrollToSection('library')">
+              <span class="icon">📚</span>
+              Enter the Library
+            </button>
+            <button class="btn btn-ghost" onclick="scrollToSection('arcade')">
+              <span class="icon">🕹️</span>
+              Test the Arcade
+            </button>
+            <button class="btn btn-ghost" onclick="scrollToSection('support')">
+              <span class="icon">⚡</span>
+              Fuel the Vision
+            </button>
+          </div>
+          <div class="hero-meta">
+            <div class="hero-meta-pill">
+              <strong>Integration:</strong> 1:1 journeys, pattern decoding, post‑trip anchoring
+            </div>
+            <div class="hero-meta-pill">
+              <strong>AI:</strong> symbolic systems, narrative engines, mythic tooling
+            </div>
+            <div class="hero-meta-pill">
+              <strong>Games:</strong> Pattern Seer Ascension & more in dev
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side-card" id="contact">
+        <div class="side-header">
+          <div class="side-title">Signal & Support</div>
+          <div class="status-pill">Now accepting aligned allies</div>
+        </div>
+        <div class="profile-block">
+          <div class="avatar">
+            <div class="avatar-inner">J</div>
+          </div>
+          <div class="profile-text">
+            <h2>Joey “Twiztid 420” Brown</h2>
+            <span>Pattern Architect • Psychedelic Integration • AI Myth‑Engineer</span>
+          </div>
+        </div>
+        <div class="chip-row">
+          <div class="chip highlight">Psychedelic Integration Coach</div>
+          <div class="chip highlight">AI Systems & Prompt Architect</div>
+          <div class="chip highlight">Indie Game & Mythos Builder</div>
+          <div class="chip">Cosmic Gallery & Spiral Hub</div>
+          <div class="chip">Pattern Architect Academy</div>
+        </div>
+        <ul class="contact-list">
+          <li>
+            <span class="contact-label">Email</span>
+            <span class="contact-value">
+              <a href="mailto:Joey.brown826@gmail.com">Joey.brown826@gmail.com</a>
+            </span>
+          </li>
+          <li>
+            <span class="contact-label">X (Twitter)</span>
+            <span class="contact-value">
+              <a href="https://x.com/Tatted_hatter" target="_blank">@Tatted_hatter</a>
+            </span>
+          </li>
+          <li>
+            <span class="contact-label">Cash App</span>
+            <span class="contact-value">$tattedhatter</span>
+          </li>
+          <li>
+            <span class="contact-label">Solana</span>
+            <span class="contact-value">GuowNHHvxHoEPU9fLsGwZU2KV22vYDvd5Lm9oqb1LKmC</span>
+          </li>
+        </ul>
+        <div class="side-footer">
+          <small>
+            For integration sessions, AI builds, or game feedback, reach out directly and mention
+            <strong>“Pattern Architect”</strong>.
+          </small>
+          <a class="btn-mini" href="mailto:Joey.brown826@gmail.com?subject=Pattern%20Architect%20Inquiry">
+            <span>Send Signal</span> ✉️
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Hybrid Skillset -->
+    <section id="skills">
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">Hybrid Skillset: 3 Pillars, 1 Mythos</h2>
+          <p class="section-subtitle">
+            A single nervous system running through psychedelics integration, AI engineering, and
+            game‑world design—so your journey, tools, and play all speak the same symbolic language.
+          </p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-pill">
+            <h3>Psychedelic Integration Coach</h3>
+            <p>
+              1:1 and small‑group integration focused on pattern recognition, narrative reframing,
+              and anchoring insights into daily ritual and creative work.
+            </p>
+            <div class="skill-tag-row">
+              <span class="skill-tag">Journey prep & aftercare</span>
+              <span class="skill-tag">Shadow & pattern work</span>
+              <span class="skill-tag">Symbolic decoding</span>
+            </div>
+          </div>
+          <div class="skill-pill">
+            <h3>AI Systems & Myth‑Engineer</h3>
+            <p>
+              Designing AI‑driven symbolic systems, narrative engines, and tools that extend your
+              mythos—prompt architectures, world logic, and interactive lore.
+            </p>
+            <div class="skill-tag-row">
+              <span class="skill-tag">Prompt architecture</span>
+              <span class="skill-tag">Mythic tooling</span>
+              <span class="skill-tag">Symbolic systems</span>
+            </div>
+          </div>
+          <div class="skill-pill">
+            <h3>Indie Game & World Builder</h3>
+            <p>
+              HTML5 and lightweight games like <strong>Pattern Seer Ascension</strong> that let
+              people test your universe, leave feedback, and help shape the canon.
+            </p>
+            <div class="skill-tag-row">
+              <span class="skill-tag">Prototype loops</span>
+              <span class="skill-tag">Player feedback</span>
+              <span class="skill-tag">Narrative design</span>
+            </div>
+          </div>
+        </div>
+        <div class="hybrid-note">
+          <strong>Hybrid Offer:</strong> design a journey where your psychedelic integration, AI
+          tools, and game‑world all align—one symbolic spine, many expressions. Reach out via email
+          or X to co‑create a custom container.
+        </div>
+      </div>
+    </section>
+
+    <!-- Library -->
+    <section id="library">
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">Library of Living Texts</h2>
+          <p class="section-subtitle">
+            Book previews from the Pattern Architect universe—each one a node in a larger symbolic
+            grid. Tap in, read a slice, then claim the full work.
+          </p>
+        </div>
+        <div class="library-grid">
+          <div class="book-card">
+            <div class="book-title">The Pattern Architect: Volume I</div>
+            <div class="book-meta">Core Mythos • World Bible</div>
+            <div class="book-preview">
+              A foundational text mapping the cosmic grid, archetypes, and symbolic logic behind the
+              Pattern Architect universe—part lore, part manual.
+            </div>
+            <div class="book-footer">
+              <span class="book-price">$22</span>
+              <button class="book-btn" onclick="alert('Preview: Coming soon as hosted sample chapter.')">
+                Read Preview
+              </button>
+            </div>
+          </div>
+
+          <div class="book-card">
+            <div class="book-title">Pattern Seer Codex</div>
+            <div class="book-meta">Game Companion • Player Guide</div>
+            <div class="book-preview">
+              A field manual for Pattern Seer Ascension—explaining sigils, levels, and how gameplay
+              mirrors inner work and integration.
+            </div>
+            <div class="book-footer">
+              <span class="book-price">$18</span>
+              <button class="book-btn" onclick="alert('Preview: Concept pages and early artbook planned.')">
+                View Sample
+              </button>
+            </div>
+          </div>
+
+          <div class="book-card">
+            <div class="book-title">Spiral Hub: Field Notes</div>
+            <div class="book-meta">Integration • Practice</div>
+            <div class="book-preview">
+              Short, punchy entries from real integration work—rituals, prompts, and pattern‑breaking
+              exercises for post‑journey life.
+            </div>
+            <div class="book-footer">
+              <span class="book-price">$15</span>
+              <button class="book-btn" onclick="alert('Preview: Sample prompts and spreads coming soon.')">
+                Peek Inside
+              </button>
+            </div>
+          </div>
+
+          <div class="book-card">
+            <div class="book-title">Cosmic Gallery Almanac</div>
+            <div class="book-meta">Art • Symbolic Index</div>
+            <div class="book-preview">
+              A curated gallery of symbols, sigils, and spreads from the Cosmic Gallery—each with a
+              short meaning and use case.
+            </div>
+            <div class="book-footer">
+              <span class="book-price">$20</span>
+              <button class="book-btn" onclick="alert('Preview: Symbol index and art plates in progress.')">
+                View Gallery
+              </button>
+            </div>
+          </div>
+
+          <div class="book-card">
+            <div class="book-title">Pattern Architect Academy Primer</div>
+            <div class="book-meta">Academy • Curriculum Map</div>
+            <div class="book-preview">
+              An overview of the Pattern Architect Academy—modules, exercises, and how books, games,
+              and AI tools interlock.
+            </div>
+            <div class="book-footer">
+              <span class="book-price">$12</span>
+              <button class="book-btn" onclick="alert('Preview: Curriculum outline and first module planned.')">
+                Read Outline
+              </button>
+            </div>
+          </div>
+
+          <div class="book-card">
+            <div class="book-title">Felixology x Pattern Architect</div>
+            <div class="book-meta">Local Alliance • Bookstore</div>
+            <div class="book-preview">
+              A special edition concept bridging your universe with Felixology—local shop, global
+              mythos. Support indie everything.
+            </div>
+            <div class="book-footer">
+              <span class="book-price">TBD</span>
+              <a class="book-btn" href="https://twiztid4200.github.io/Felixology-mock-site/" target="_blank">
+                Visit Felixology
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Arcade -->
+    <section id="arcade">
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">Pattern Seer Arcade</h2>
+          <p class="section-subtitle">
+            A living arcade for your HTML5 experiments—Pattern Seer Ascension and future prototypes.
+            Play, feel the loop, then leave feedback that shapes the next build.
+          </p>
+        </div>
+        <div class="arcade-grid">
+          <div class="arcade-panel">
+            <h3>Pattern Seer Ascension (Prototype)</h3>
+            <p>
+              This slot is reserved for your live game build. Embed your HTML5 export or itch.io
+              frame here so people can test directly in‑browser.
+            </p>
+            <div class="arcade-iframe">
+              Embed your game iframe here (itch.io, GitHub Pages, or custom host).
+            </div>
+            <p style="font-size:11px;color:var(--muted);margin-top:6px;">
+              When your build is live, replace this placeholder with an
+              <code>&lt;iframe src="..."&gt;</code> pointing to your game.
+            </p>
+          </div>
+          <div class="arcade-panel">
+            <h3>Player Feedback Console</h3>
+            <p>
+              Drop your experience, bugs, and ideas. This doesn’t send anywhere yet—it’s a local
+              prototype—but it shows how the feedback loop will feel.
+            </p>
+            <form class="feedback-form" onsubmit="handleFeedback(event)">
+              <div>
+                <label for="game">Game</label>
+                <select id="game" required>
+                  <option value="Pattern Seer Ascension">Pattern Seer Ascension</option>
+                  <option value="Future Prototype 1">Future Prototype 1</option>
+                  <option value="Future Prototype 2">Future Prototype 2</option>
+                </select>
+              </div>
+              <div>
+                <label for="experience">Experience (1–10)</label>
+                <input
+                  type="number"
+                  id="experience"
+                  min="1"
+                  max="10"
+                  placeholder="8"
+                  required
+                />
+              </div>
+              <div>
+                <label for="feedback">Feedback & Ideas</label>
+                <textarea
+                  id="feedback"
+                  placeholder="What felt good? What broke? What would make this mythos unforgettable?"
+                  required
+                ></textarea>
+              </div>
+              <button type="submit">Log Feedback</button>
+              <div class="feedback-status" id="feedback-status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support & Links -->
+    <section id="support">
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">Support the Cosmic Build</h2>
+          <p class="section-subtitle">
+            Every contribution fuels books, games, and the physical‑digital hubs like the Cosmic
+            Gallery and Spiral Hub. Choose your channel and help the mythos grow.
+          </p>
+        </div>
+        <div class="support-grid">
+          <div class="support-card">
+            <h3>GoFundMe: Cosmic Gallery & Spiral Hub</h3>
+            <p>
+              Directly support the buildout of the Cosmic Gallery and Spiral Hub—physical anchors
+              for the Pattern Architect universe.
+            </p>
+            <a
+              class="btn-link"
+              href="https://gofund.me/477a726d3"
+              target="_blank"
+            >
+              Visit GoFundMe
+              <span>↗</span>
+            </a>
+          </div>
+          <div class="support-card">
+            <h3>Cash App & Solana</h3>
+            <p>
+              For quick, direct support—tip for sessions, game tests, or just because the mythos
+              hits home.
+            </p>
+            <p style="margin-bottom:6px;">
+              <strong>Cash App:</strong> $tattedhatter<br />
+              <strong>Solana:</strong> GuowNHHvxHoEPU9fLsGwZU2KV22vYDvd5Lm9oqb1LKmC
+            </p>
+            <a
+              class="btn-link"
+              href="https://cash.app/$tattedhatter"
+              target="_blank"
+            >
+              Open Cash App
+              <span>💸</span>
+            </a>
+          </div>
+          <div class="support-card">
+            <h3>Felixology Bookstore Link</h3>
+            <p>
+              Your favorite local portal—Felixology. This mock site represents the alliance between
+              indie myth‑builders and indie bookstores.
+            </p>
+            <a
+              class="btn-link"
+              href="https://twiztid4200.github.io/Felixology-mock-site/"
+              target="_blank"
+            >
+              Visit Felixology
+              <span>📚</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>
+        © <span id="year"></span> Joey “Twiztid 420” Brown — The Pattern Architect.
+      </span>
+      <span>
+        Built as a hybrid of <strong>psychedelic integration</strong>, <strong>AI myth‑engineering</strong>, and
+        <strong>indie game design</strong>.
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function handleFeedback(event) {
+      event.preventDefault();
+      const game = document.getElementById("game").value;
+      const experience = document.getElementById("experience").value;
+      const feedback = document.getElementById("feedback").value.trim();
+      const status = document.getElementById("feedback-status");
+
+      if (!feedback) {
+        status.style.color = getComputedStyle(document.documentElement)
+          .getPropertyValue("--danger");
+        status.textContent = "Drop at least one line of feedback.";
+        return;
+      }
+
+      console.log("Feedback logged:", { game, experience, feedback });
+      status.style.color = getComputedStyle(document.documentElement)
+        .getPropertyValue("--success");
+      status.textContent =
+        "Feedback captured locally. In production, this will route to your inbox or database.";
+
+      event.target.reset();
+      setTimeout(() => {
+        status.textContent = "";
+      }, 4000);
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
